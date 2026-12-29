@@ -56,5 +56,12 @@
 - **한자 글리프 두부(□) 검사 129자**(120자 + 한자어 보충 글자 + 부수 8개 + 부수 문제 글자·보기): 캔버스 비트맵을 글자 없는 자리의 두부와 비교 → **두부·빈칸 0건**. `Noto Serif KR` 글꼴 cmap에도 사용한 모든 한자(120자·보충·카드 단어 글자)가 들어 있음(fontTools).
 - 폭 1440·1280·1180·1024·980·900·820·800·768·600·430·390·360px 모두 가로 넘침 0, 콘솔 에러 0. 800px 이하에서 상단 시리즈 링크를 숨기고 하단 안내에 표시.
 
-## 7. 배포 확인
-- (배포 후 기록)
+## 7. 배포 확인 (2026-12-29)
+- GitHub 저장소: https://github.com/cikhan/hanja-print — public, 기본 브랜치 `main`, 첫 커밋 `bc2e2b4`("우리 아이 한자 프린트 학습지 웹앱 추가"), 파일 21개(`index.html` 88,956B · `README.md` · `VERIFY.md` · `previews/` 18개)
+- GitHub Pages: `main` / `/ (root)`, `build_type: legacy`, 상태 **`built`** (창일님이 설정 화면에서 켬 — API `POST /pages`는 403 `Resource not accessible by integration`으로 막혀 1회 시도 후 중단)
+- 라이브 URL **https://cikhan.github.io/hanja-print/** → **HTTP 200** (88,956B)
+- 서빙된 HTML SHA-256 `4cde94551ceaaa311a64e50f42c12f8ed07f5f6c879a1700fa2561a604cccee1` = 로컬 `drafts/hanja-print/index.html`과 **동일**
+- 라이브 페이지를 실제 Chromium으로 열어 확인: 제목 `우리 아이 한자 프린트 · A4 한자 학습지 만들기`, 단계 5개, 1단계 기본 숫자 묶음(칩 4·섹션 4·격자 4줄 28칸·격자 글자 크기 `46px` 한 가지·자동 축소 없음 `transform: none`), 시리즈 링크 4개, `Noto Serif KR` 로드, 콘솔 에러 0. 2단계 전환 시 보기 동그라미 1개 / 문제 카드 0개 / 한자 찾기 보기 1 / 나머지 0 / 빈칸 채워짐 0, 3단계는 부수 카드 8·부수 문제 4·보기 정답 1곳만 동그라미·빈칸 4개 모두 빈 상태, 4단계 빈칸 4개 모두 빈 상태, 5단계 카드 8장·✂ 8개.
+- `README.md`·`VERIFY.md`·`previews/` PNG·PDF 모두 HTTP 200.
+- 기존 시리즈 `cikhan/hangul-print`, `cikhan/english-print`, `cikhan/japanese-print`, `cikhan/korea-history`는 수정하지 않음.
+- 배포 과정: `gh repo create` → 403(1회 확인 후 중단) → 창일님이 GitHub 웹에서 빈 공개 저장소 `cikhan/hanja-print` 생성 → `main` 푸시(`bc2e2b4`) → Pages API 403(1회 시도 후 중단) → 창일님이 `main / (root)`로 Pages를 켬 → 약 40초 뒤 `built`·HTTP 200 확인 → 본 7번 항목 작성·커밋·푸시.
