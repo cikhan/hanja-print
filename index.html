@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="우리 아이 한자 프린트 — 유아·초등 기초 한자 120자(숫자·요일·자연·가족·몸·학교·방향·계절·동물·색·동작·마음), 두 글자 한자어 30개와 기초 부수 8개, 4칸 십자 점선 격자 따라쓰기, 훈·음 고르기, 빈칸 채우기, 생활 단어, 오려 쓰는 2×4 단어 카드를 A4 한 장으로 무제한 자동 생성. 설치 없이 열고 인쇄만 하면 돼요. 오프라인 · 광고 없음." />
+<meta name="theme-color" content="#3E4E8C" />
+<title>우리 아이 한자 프린트 · A4 한자 학습지 만들기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233E4E8C'/%3E%3Ctext x='32' y='46' font-size='36' font-weight='900' text-anchor='middle' fill='%23ffffff' font-family='serif'%3E%E6%BC%A2%3C/text%3E%3C/svg%3E" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --pri: #3E4E8C;
+    --pri-deep: #2A3A6E;
+    --pri-soft: #EEF1FA;
+    --gold: #B9862C;
+    --gold-deep: #8C6116;
+    --gold-soft: #FBF4E2;
+    --coral: #D2603A;
+    --coral-deep: #A8431F;
+    --ink: #26231F;
+    --muted: #7B746A;
+    --line: #E6E0D2;
+    --hanja: "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", "Batang", serif;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Nanum Gothic", "Noto Sans CJK KR", sans-serif;
+    background: #F3EEE0;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  .hj { font-family: var(--hanja); }
+
+  .app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* ---------- 상단 헤더 ---------- */
+  .topbar {
+    flex: 0 0 auto; min-height: 68px; background: #FFFDF8; border-bottom: 1.5px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-logo {
+    width: 40px; height: 40px; flex: 0 0 auto; border-radius: 12px;
+    background: linear-gradient(135deg, #3E4E8C, #6B7BC0); color: #fff; font-size: 24px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(62,78,140,.28);
+    font-family: var(--hanja);
+  }
+  .brand-title { font-size: 19px; font-weight: 900; letter-spacing: -.3px; white-space: nowrap; }
+  .brand-sub { font-size: 12px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+  .series-nav { display: flex; align-items: center; gap: 6px; }
+  .series-link {
+    font-size: 12px; font-weight: 700; color: #4A463F; text-decoration: none; white-space: nowrap;
+    background: #F7F3E8; border: 1.5px solid #E4DCC8; border-radius: 999px; padding: 6px 10px;
+    transition: background .12s, border-color .12s;
+  }
+  .series-link:hover { background: #EFE9D8; border-color: #D2C7AB; }
+  .badge {
+    background: #EEF6F0; color: #2E7D4F; font-size: 12px; font-weight: 700; padding: 6px 12px;
+    border-radius: 999px; border: 1px solid #D3EAD9; white-space: nowrap;
+  }
+  .btn-print-top {
+    background: var(--pri); color: #fff; font-size: 14px; font-weight: 800; padding: 10px 18px;
+    border-radius: 10px; display: flex; align-items: center; gap: 7px; box-shadow: 0 3px 8px rgba(62,78,140,.22); white-space: nowrap;
+  }
+  .btn-print-top:hover { background: #2F3F78; }
+  .btn-print-top:active { transform: translateY(1px); }
+
+  /* ---------- 본문 레이아웃 ---------- */
+  .main { flex: 1; min-height: 0; display: grid; grid-template-columns: 350px minmax(0, 1fr); }
+  aside {
+    background: #FFFCF5; border-right: 1.5px solid var(--line); padding: 12px 18px 10px;
+    display: flex; flex-direction: column; gap: 10px; min-height: 0;
+  }
+  .aside-scroll {
+    flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 11px;
+    padding-right: 4px; margin-right: -8px; scrollbar-width: thin; scrollbar-color: #DCD5C7 transparent;
+  }
+  .sec-label { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 5px; letter-spacing: .2px; }
+  .sec-label .opt { font-weight: 600; color: #A59D91; }
+
+  .stage-list { display: flex; flex-direction: column; gap: 5px; }
+  .stage-item {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 12px; border-radius: 11px; border: 1.5px solid #ECE6DA; background: #fff;
+    font-size: 13.5px; font-weight: 700; color: #3E3932; text-align: left; transition: border-color .12s, background .12s;
+  }
+  .stage-item:hover { border-color: #DCD3C2; }
+  .stage-item.active { background: var(--pri-soft); border-color: var(--pri); color: var(--pri-deep); font-weight: 900; }
+  .stage-left { display: inline-flex; align-items: center; min-width: 0; white-space: nowrap; }
+  .stage-num {
+    display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
+    border-radius: 7px; background: #F1ECE2; font-size: 12px; font-weight: 800; margin-right: 8px; color: #5C554C; flex: 0 0 auto;
+  }
+  .stage-item.active .stage-num { background: var(--pri); color: #fff; }
+  .stage-tag { font-size: 11px; color: #9A9287; font-weight: 500; white-space: nowrap; flex: 0 0 auto; }
+  .stage-item.active .stage-tag { color: var(--pri-deep); font-weight: 700; }
+
+  .chip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .chip {
+    padding: 6px 3px; text-align: center; border-radius: 9px; border: 1.5px solid var(--line); background: #fff;
+    font-size: 12.5px; font-weight: 700; color: #4A443D; line-height: 1.5; min-height: 34px;
+    display: flex; align-items: center; justify-content: center; transition: background .12s, border-color .12s;
+  }
+  .chip:hover { border-color: #CFC6B5; }
+  .chip.active { background: var(--pri); border-color: var(--pri); color: #fff; }
+
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .mode-item {
+    padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--line); background: #fff;
+    font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; color: #4A443D; text-align: left;
+  }
+  .mode-item.checked { border-color: #A9B6DD; background: var(--pri-soft); color: var(--pri-deep); }
+  .chk {
+    width: 16px; height: 16px; flex: 0 0 auto; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900; border: 1.5px solid #C8C0B4; color: transparent;
+  }
+  .mode-item.checked .chk { background: var(--pri); border-color: var(--pri); color: #fff; }
+
+  .ctl-options { display: flex; flex-direction: column; gap: 8px; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; }
+  .pill-switch { display: inline-flex; background: #EFEAE0; border-radius: 8px; padding: 2px; gap: 2px; flex: 0 0 auto; }
+  .pill-switch button { font-size: 11px; font-weight: 700; padding: 5px 8px; border-radius: 6px; color: #6B645A; white-space: nowrap; }
+  .pill-switch button.on { background: #fff; color: #26231F; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .switch { width: 40px; height: 23px; border-radius: 99px; background: #D9D2C5; position: relative; transition: background .15s; flex: 0 0 auto; }
+  .switch::after {
+    content: ""; position: absolute; left: 3px; top: 3px; width: 17px; height: 17px;
+    border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: left .15s;
+  }
+  .switch.on { background: var(--pri); }
+  .switch.on::after { left: 20px; }
+
+  .card-note {
+    font-size: 12.5px; line-height: 1.55; color: #6B645A; background: #F5F1E8;
+    border: 1.5px dashed #DDD4C3; border-radius: 10px; padding: 10px 12px;
+  }
+
+  .aside-actions { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
+  .btn-regen {
+    width: 100%; padding: 11px; border-radius: 10px; border: 1.5px solid #D9D1C3; background: #fff;
+    font-size: 13.5px; font-weight: 800; color: #3E3932; transition: background .12s;
+  }
+  .btn-regen:hover { background: #FAF7F1; }
+  .btn-regen:active { transform: translateY(1px); }
+  .btn-save {
+    width: 100%; padding: 12px; border-radius: 10px; background: var(--pri); color: #fff;
+    font-size: 14px; font-weight: 800; box-shadow: 0 4px 10px rgba(62,78,140,.26); transition: background .12s;
+  }
+  .btn-save:hover { background: #2F3F78; }
+  .btn-save:active { transform: translateY(1px); }
+
+  /* ---------- 오른쪽 미리보기 ---------- */
+  .canvas {
+    min-width: 0; padding: 16px 24px 18px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    background: #E9E2D0; background-image: radial-gradient(#D3CAB4 1px, transparent 1.2px); background-size: 18px 18px;
+    overflow: auto;
+  }
+  .preview-bar {
+    width: 100%; max-width: 560px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12.5px; color: #6B645A; font-weight: 700;
+  }
+  .preview-bar span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .paper-frame { position: relative; flex: 0 0 auto; width: 560px; max-width: 100%; }
+  .paper {
+    width: 794px; height: 1123px; background: #fff; border-radius: 6px;
+    box-shadow: 0 14px 36px rgba(38,35,31,.16), 0 2px 6px rgba(38,35,31,.06);
+    padding: 38px 42px 44px; transform-origin: top left; overflow: hidden;
+    --pri: #3E4E8C; --pri-deep: #2A3A6E; --pri-soft: #EEF1FA;
+    --card-border: #C9D0EA; --card-bg: #F7F9FE;
+    --cell-border: #C9D0EA; --cell-dash: #D6DCF0; --cell-model-bg: #F4F6FD; --cell-model-b: #8D9CD0; --cell-ink: #2F3F7A;
+    --blank-line: #8896CC; --blank-bg: #F3F5FC;
+  }
+  .paper[data-theme="s2"] { --pri: #2B7F70; --pri-deep: #1D5B4F; --pri-soft: #E9F6F2; --card-border: #BEE0D8; --card-bg: #F5FCF9; --cell-border: #BEE0D8; --cell-dash: #CFEAE4; --cell-model-bg: #F2FBF8; --cell-model-b: #6FBFAF; --cell-ink: #1F6B5E; --blank-line: #5FB3A3; --blank-bg: #F0FAF7; }
+  .paper[data-theme="s3"] { --pri: #B0751E; --pri-deep: #845614; --pri-soft: #FBF3E2; --card-border: #E6D3AC; --card-bg: #FEF9EE; --cell-border: #E6D3AC; --cell-dash: #EFE0C0; --cell-model-bg: #FDF8EC; --cell-model-b: #D0A24C; --cell-ink: #8A5D14; --blank-line: #C99B45; --blank-bg: #FDF7E6; }
+  .paper[data-theme="s4"] { --pri: #9A3B52; --pri-deep: #74283C; --pri-soft: #F9EDF0; --card-border: #E4C2CC; --card-bg: #FDF6F8; --cell-border: #E4C2CC; --cell-dash: #EFD6DC; --cell-model-bg: #FDF3F5; --cell-model-b: #CE8598; --cell-ink: #7E2E44; --blank-line: #C97F93; --blank-bg: #FCF2F5; }
+  .paper[data-theme="s5"] { --pri: #3E4E8C; --pri-deep: #2A3A6E; --pri-soft: #EEF1FA; --card-border: #C9D0EA; --card-bg: #F7F9FE; --cell-border: #C9D0EA; --cell-dash: #D6DCF0; --cell-model-bg: #F4F6FD; --cell-model-b: #8D9CD0; --cell-ink: #2F3F7A; --blank-line: #8896CC; --blank-bg: #F3F5FC; }
+
+  .canvas-hint { max-width: 560px; font-size: 11.5px; line-height: 1.7; color: #8E8678; text-align: center; }
+  .canvas-hint a { color: #4B5A99; font-weight: 700; text-decoration: none; border-bottom: 1px dashed #A9B6DD; }
+  @media (min-width: 981px) { .canvas-hint { display: none; } }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 14px); background: #26231F; color: #fff;
+    font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity .18s, transform .18s; z-index: 60; white-space: nowrap;
+  }
+  .toast.show { opacity: .94; transform: translate(-50%, 0); }
+
+  /* =========================================================
+     A4 시트 (인쇄 내용) — 시트 폭 710px, 높이 1036px
+     ========================================================= */
+  .sheet { width: 710px; min-height: 1036px; display: flex; flex-direction: column; gap: 10px; transform-origin: top left; }
+  .sheet.cards { padding-top: 0; gap: 0; }
+
+  .p-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 3px solid var(--pri); padding-bottom: 11px; }
+  .p-head > div:first-child { min-width: 0; }
+  .p-kicker { font-size: 13px; font-weight: 800; color: var(--pri); letter-spacing: .2px; }
+  .p-title { font-size: 27px; font-weight: 900; color: #222; margin-top: 2px; letter-spacing: -.5px; line-height: 1.25; }
+  .p-title .hj { font-weight: 700; }
+  .p-head-right { flex: 0 0 auto; text-align: right; }
+  .p-meta { display: flex; gap: 14px; font-size: 14px; color: #555; font-weight: 600; white-space: nowrap; }
+  .p-line { display: inline-block; width: 82px; border-bottom: 1.6px solid #999; margin-left: 4px; }
+  .p-stars { font-size: 17px; letter-spacing: 3px; color: #DDD5C8; margin-top: 5px; }
+
+  .p-sec { display: flex; flex-direction: column; gap: 5px; }
+  .p-sec-title { font-size: 16px; font-weight: 800; color: var(--pri-deep); display: flex; align-items: center; gap: 8px; line-height: 1.3; }
+  .p-sec-num {
+    background: var(--pri); color: #fff; width: 23px; height: 23px; flex: 0 0 auto; border-radius: 50%;
+    font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .empty-state {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    font-size: 17px; font-weight: 700; color: #8E8678; text-align: center; line-height: 1.6;
+    border: 2px dashed #E3DCCF; border-radius: 16px; margin: 12px 0;
+  }
+
+  /* ---------- 한자 보기 카드 (1·2·4단계) ---------- */
+  .intro-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .intro-card {
+    border: 1.6px solid var(--card-border); border-radius: 12px; background: var(--card-bg); padding: 5px 4px 6px; min-height: 96px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
+  }
+  .i-hanja { font-family: var(--hanja); font-weight: 700; font-size: 46px; line-height: 1.08; color: var(--cell-ink); }
+  .i-strokes {
+    font-size: 11px; font-weight: 800; color: var(--pri-deep); background: var(--pri-soft);
+    border: 1px solid var(--card-border); border-radius: 999px; padding: 1px 8px; line-height: 1.5;
+  }
+  .i-read { font-size: 13.5px; font-weight: 800; color: #5C554C; line-height: 1.4; white-space: nowrap; }
+  .i-read .alt { font-size: 11.5px; font-weight: 700; color: #9A9287; margin-left: 2px; }
+
+  /* ---------- 4칸 십자 점선 격자 한자 따라쓰기 ---------- */
+  .paper[data-size="big"] { --kcell: 74px; --kfs: 46px; }
+  .paper[data-size="normal"] { --kcell: 66px; --kfs: 40px; }
+  .kt-grid { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; margin: 0 auto; }
+  .kt-line { display: flex; align-items: center; gap: 10px; }
+  .kt-label { width: 96px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+  .paper[data-size="normal"] .kt-label { width: 96px; }
+  .kt-read { font-size: 12.5px; font-weight: 800; color: var(--pri-deep); line-height: 1.25; white-space: nowrap; }
+  .kt-stroke { font-size: 11px; font-weight: 700; color: #8E8678; line-height: 1.2; white-space: nowrap; }
+  .kt-row { display: flex; gap: 7px; }
+  .kcell {
+    position: relative; width: var(--kcell); height: var(--kcell); flex: 0 0 auto;
+    border: 1.5px solid var(--cell-border); border-radius: 9px; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .kcell::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.6px dashed var(--cell-dash); }
+  .kcell::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1.6px dashed var(--cell-dash); }
+  .kcell span { position: relative; z-index: 1; font-family: var(--hanja); font-weight: 700; font-size: var(--kfs); line-height: 1; }
+  .kcell.model { background: var(--cell-model-bg); border-color: var(--cell-model-b); }
+  .kcell.model span { color: var(--cell-ink); }
+  .kcell.guide span { color: var(--cell-ink); opacity: .55; }
+  .kcell.faint span { color: var(--cell-ink); opacity: .22; }
+  .kcell.blank span { color: transparent; }
+
+  /* ---------- 훈·음 고르기 (2단계) ---------- */
+  .fs-example {
+    display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
+    border: 1.6px dashed #E8B48E; background: #FFF8F2; border-radius: 10px; padding: 2px 10px 2px 7px;
+    font-size: 15px; font-weight: 800; color: #3B4B63; line-height: 1.5; max-width: 100%;
+  }
+  .ex-badge { font-size: 11px; font-weight: 800; color: var(--coral-deep); background: #FFEFE5; border: 1px solid #FFC9A8; border-radius: 6px; padding: 0 6px; line-height: 1.6; flex: 0 0 auto; }
+  .ex-hanja { font-family: var(--hanja); font-size: 27px; font-weight: 700; color: var(--cell-ink); line-height: 1; flex: 0 0 auto; }
+  .ex-arrow { color: #B58A79; flex: 0 0 auto; }
+  .ex-choices, .fs-choices { display: inline-flex; gap: 4px; align-items: center; }
+  .ex-choices { flex-wrap: nowrap; }
+  .choice {
+    min-width: 58px; height: 25px; padding: 0 7px; border-radius: 8px; border: 1.6px solid var(--card-border); background: var(--card-bg);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; color: #3B4B63;
+    line-height: 1; flex: 0 0 auto; white-space: nowrap;
+  }
+  .choice.circled { border: 2.2px dashed var(--coral); background: #FFF3EA; color: var(--coral-deep); box-shadow: 0 0 0 2px #FFF8F2; }
+  .fs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 4px; }
+  .fs-card {
+    border: 1.6px solid var(--card-border); border-radius: 12px; background: #fff; padding: 4px 10px; height: 88px;
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+  }
+  .fs-hanja { font-family: var(--hanja); font-size: 48px; font-weight: 700; color: var(--cell-ink); line-height: 1; width: 62px; text-align: center; flex: 0 0 auto; }
+  .fs-choices { flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+  .fs-choices .choice { height: 22px; }
+
+  /* ---------- 한자 찾기 (2단계) ---------- */
+  .find-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .find-card {
+    position: relative; height: 46px; border: 1.6px solid var(--card-border); border-radius: 12px; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .find-card.example { background: #FFF8F2; border-color: #E8B48E; }
+  .f-hanja { font-family: var(--hanja); font-size: 30px; font-weight: 700; line-height: 1; color: var(--cell-ink); }
+  .f-hanja.marked { border: 2.3px dashed var(--coral); border-radius: 50%; padding: 1px 9px 2px; }
+  .f-badge {
+    position: absolute; left: 6px; top: 4px; font-size: 10px; font-weight: 800; color: var(--coral-deep);
+    background: #FFEFE5; border: 1px solid #FFC9A8; border-radius: 6px; padding: 0 5px; line-height: 1.6;
+  }
+
+  /* ---------- 빈칸 (공통) ---------- */
+  .qblank {
+    display: inline-flex; width: 32px; height: 36px; border: 2px dashed var(--blank-line); border-radius: 8px;
+    background: var(--blank-bg); flex: 0 0 auto; margin: 0 2px; vertical-align: middle;
+  }
+  .qblank.mini { width: 28px; height: 31px; border-radius: 7px; margin: 0 1px; }
+  .quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .quiz-item {
+    border: 1.6px solid var(--card-border); border-radius: 12px; padding: 6px 14px; height: 62px; background: #fff;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .quiz-item.seq { justify-content: center; padding: 6px 8px; }
+  .seq-row { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .seq-tile {
+    width: 32px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--hanja); font-size: 26px; font-weight: 700; color: var(--cell-ink); line-height: 1; border-bottom: 2px solid var(--card-border);
+  }
+
+  /* ---------- 선긋기 ---------- */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 78px; }
+  .match-col { display: flex; flex-direction: column; }
+  .match-cell {
+    position: relative; height: 36px; display: flex; align-items: center; justify-content: center;
+    border-bottom: 1.5px dashed #EDE8DC; line-height: 1; color: #26231F;
+  }
+  .match-col.left .match-cell { justify-content: flex-end; padding-right: 22px; }
+  .match-col.right .match-cell { justify-content: flex-start; padding-left: 22px; }
+  .match-col.left .match-cell::after {
+    content: ""; position: absolute; right: -7px; top: 50%; width: 9px; height: 9px; border-radius: 50%;
+    background: #E9B35C; transform: translateY(-50%);
+  }
+  .match-col.right .match-cell::before {
+    content: ""; position: absolute; left: -7px; top: 50%; width: 9px; height: 9px; border-radius: 50%;
+    background: #8E9AD0; transform: translateY(-50%);
+  }
+  .m-hanja { font-family: var(--hanja); font-size: 28px; font-weight: 700; color: var(--cell-ink); }
+  .m-read { font-size: 18px; font-weight: 800; color: #3B4B63; font-family: "Noto Sans KR", sans-serif; white-space: nowrap; }
+  .m-read .alt { font-size: 13px; font-weight: 700; color: #9A9287; margin-left: 2px; }
+  .m-mean { font-size: 15.5px; font-weight: 800; color: #3B4B63; white-space: nowrap; }
+
+  /* ---------- 3단계: 한자어 보기 카드 ---------- */
+  .word-intro-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .word-intro { border: 1.6px solid var(--card-border); border-radius: 12px; background: var(--card-bg); padding: 5px 3px 6px; text-align: center; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+  .wi-hanja { font-family: var(--hanja); font-size: 30px; font-weight: 700; letter-spacing: 1px; color: var(--cell-ink); line-height: 1.25; white-space: nowrap; }
+  .wi-read { font-size: 13px; font-weight: 800; color: #5C554C; line-height: 1.35; }
+  .wi-ko { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.35; white-space: nowrap; }
+  .wi-parts { font-size: 11px; font-weight: 700; color: var(--pri-deep); line-height: 1.35; white-space: nowrap; }
+
+  .quiz-item.wblank { justify-content: flex-start; gap: 11px; height: 62px; padding: 5px 13px; }
+  .wb-main { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+  .wb-word {
+    font-family: var(--hanja); font-size: 28px; font-weight: 700; letter-spacing: 1px;
+    color: #26231F; line-height: 1.1; display: inline-flex; align-items: center; white-space: nowrap;
+  }
+  .wb-ko { font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+
+  /* ---------- 3단계: 기초 부수 ---------- */
+  .rad-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+  .rad-card {
+    border: 1.6px solid var(--card-border); border-radius: 10px; background: var(--card-bg); padding: 3px 2px 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 1px; text-align: center;
+  }
+  .rad-glyph { font-family: var(--hanja); font-size: 25px; font-weight: 700; color: var(--cell-ink); line-height: 1.15; }
+  .rad-name { font-size: 10.5px; font-weight: 800; color: #5C554C; line-height: 1.3; white-space: nowrap; }
+  .rad-meaning { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.3; white-space: nowrap; }
+  .rq-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+  .rq-card {
+    position: relative; border: 1.6px solid var(--card-border); border-radius: 10px; background: #fff; padding: 4px 3px 5px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; height: 92px; justify-content: center;
+  }
+  .rq-card.example { background: #FFF8F2; border-color: #E8B48E; }
+  .rq-hanja { font-family: var(--hanja); font-size: 32px; font-weight: 700; color: var(--cell-ink); line-height: 1.05; }
+  .rq-choices { display: inline-flex; gap: 4px; align-items: center; }
+  .rq-choice {
+    width: 30px; height: 30px; border-radius: 8px; border: 1.6px solid var(--card-border); background: var(--card-bg);
+    display: inline-flex; align-items: center; justify-content: center; font-family: var(--hanja);
+    font-size: 19px; font-weight: 700; color: #3B4B63; line-height: 1; flex: 0 0 auto;
+  }
+  .rq-choice.circled { border: 2.2px dashed var(--coral); background: #FFF3EA; color: var(--coral-deep); box-shadow: 0 0 0 2px #FFF8F2; }
+
+  /* ---------- 5단계: 카드 페이지 ---------- */
+  .card-sheet { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .card-strip { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; font-weight: 700; color: #8A8378; padding: 2px; }
+  .card-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); border: 1.8px dashed #BFB7A8; background: #fff; }
+  .hcard { position: relative; border-right: 1.6px dashed #BFB7A8; border-bottom: 1.6px dashed #BFB7A8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+  .hcard:nth-child(2n) { border-right: none; }
+  .hcard:nth-child(n+7) { border-bottom: none; }
+  .hcard .cut { position: absolute; left: 10px; top: 7px; font-size: 15px; color: #B5AC9C; }
+  .hcard .h-hanja { font-family: var(--hanja); font-weight: 700; font-size: 76px; line-height: 1.08; color: var(--cell-ink); }
+  .paper[data-size="normal"] .hcard .h-hanja { font-size: 66px; }
+  .hcard .h-read { font-size: 15px; font-weight: 800; color: #5C554C; line-height: 1.3; }
+  .hcard .h-read .alt { font-size: 12px; font-weight: 700; color: #9A9287; margin-left: 2px; }
+  .hcard .h-word { font-size: 14px; font-weight: 700; color: var(--pri-deep); line-height: 1.35; }
+  .hcard .h-word .hw-h { font-family: var(--hanja); font-weight: 700; letter-spacing: 1px; margin-right: 4px; }
+
+  .p-foot {
+    margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 14px;
+    font-size: 11.5px; color: #9A9287; border-top: 1.5px solid var(--line); padding-top: 7px; line-height: 1.45;
+  }
+  .p-foot > span:first-child { flex: 0 0 auto; }
+  .p-foot .ans { color: #6E675D; font-weight: 700; text-align: right; flex: 1; min-width: 0; }
+
+  /* 보통 글씨(초등)에서 조금 더 작게 */
+  .paper[data-size="normal"] .i-hanja { font-size: 42px; }
+  .paper[data-size="normal"] .fs-hanja { font-size: 44px; }
+  .paper[data-size="normal"] .m-hanja { font-size: 26px; }
+  .paper[data-size="normal"] .wi-hanja { font-size: 28px; }
+  .paper[data-size="normal"] .wb-word { font-size: 26px; }
+  .paper[data-size="normal"] .kcell span, .paper[data-size="normal"] .seq-tile { font-size: var(--kfs); }
+  .paper[data-size="normal"] .seq-tile { width: 30px; height: 38px; }
+  .paper[data-size="normal"] .rq-hanja { font-size: 29px; }
+  .paper[data-size="normal"] .f-hanja { font-size: 28px; }
+  .paper[data-size="normal"] .m-mean { font-size: 14.5px; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 1320px) { .badge { display: none; } }
+  @media (max-width: 1180px) { .series-link { padding: 5px 8px; font-size: 11px; } }
+  @media (max-width: 980px) {
+    .app { height: auto; overflow: visible; display: block; }
+    .topbar { position: sticky; top: 0; z-index: 30; min-height: 58px; padding: 8px 14px; }
+    .brand-logo { width: 34px; height: 34px; font-size: 20px; border-radius: 10px; }
+    .brand-title { font-size: 16px; }
+    .brand-sub { font-size: 11px; }
+    .btn-print-top { padding: 9px 12px; font-size: 13px; }
+    .main { display: block; }
+    aside { border-right: none; border-bottom: 1.5px solid var(--line); padding: 14px 14px 12px; }
+    .aside-scroll { overflow: visible; margin-right: 0; padding-right: 0; }
+    .canvas { overflow: visible; padding: 14px 12px 30px; }
+  }
+  @media (max-width: 900px) {
+    .series-link { padding: 4px 7px; font-size: 10.5px; }
+  }
+  @media (max-width: 800px) {
+    .series-nav { display: none; }
+  }
+  @media (max-width: 520px) {
+    .brand-sub { display: none; }
+    .preview-bar { font-size: 11px; }
+  }
+
+  /* ---------- 인쇄: A4 세로 1장만 깔끔하게 ---------- */
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    html, body { background: #fff !important; height: auto !important; overflow: visible !important; }
+    .app { display: block !important; height: auto !important; overflow: visible !important; }
+    .topbar, aside, .preview-bar, .canvas-hint, .toast, .series-nav { display: none !important; }
+    .main { display: block !important; }
+    .canvas { display: block !important; background: none !important; background-image: none !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
+    .paper-frame { width: auto !important; height: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    .paper {
+      width: 710px !important; height: 1036px !important; padding: 0 !important; margin: 0 !important;
+      border-radius: 0 !important; box-shadow: none !important; transform: none !important; overflow: hidden !important;
+      page-break-inside: avoid; break-inside: avoid;
+    }
+    .sheet { min-height: 1036px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">漢</div>
+      <div>
+        <div class="brand-title">우리 아이 한자 프린트</div>
+        <div class="brand-sub">유아·초등 기초 한자 120자 · 4칸 격자 · A4 무제한 자동 생성</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <nav class="series-nav" aria-label="자매 학습지">
+        <a class="series-link" href="https://cikhan.github.io/hangul-print/" target="_blank" rel="noopener">📘 한글 프린트</a>
+        <a class="series-link" href="https://cikhan.github.io/english-print/" target="_blank" rel="noopener">🔤 영어 프린트</a>
+        <a class="series-link" href="https://cikhan.github.io/japanese-print/" target="_blank" rel="noopener">🌸 일본어 프린트</a>
+        <a class="series-link" href="https://cikhan.github.io/korea-history/" target="_blank" rel="noopener">🏛 한국사 놀이터</a>
+      </nav>
+      <span class="badge">● 오프라인 · 광고 없음</span>
+      <button type="button" class="btn-print-top" id="btnPrintTop" title="인쇄 창에서 ‘PDF로 저장’을 고르면 A4 PDF로 저장돼요">🖨️ A4 인쇄하기</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside>
+      <div class="aside-scroll">
+        <section class="ctl">
+          <div class="sec-label">1. 학습 단계 선택</div>
+          <div class="stage-list" id="stageList"></div>
+        </section>
+
+        <section class="ctl">
+          <div class="sec-label" id="chipLabel">2. 한자 묶음 고르기</div>
+          <div class="chip-grid" id="chipGrid"></div>
+        </section>
+
+        <section class="ctl" id="modeSec">
+          <div class="sec-label">3. 문제 구성 <span class="opt">(복수 선택)</span></div>
+          <div class="mode-grid" id="modeGrid"></div>
+        </section>
+
+        <section class="ctl" id="cardNoteSec" hidden>
+          <div class="sec-label">3. 카드 안내</div>
+          <div class="card-note">한자 단어 카드 8장이 한 장에 자동으로 섞여 들어가요.<br>‘같은 단계 새 문제 뽑기’를 누르면 다른 카드가 나와요.</div>
+        </section>
+
+        <section class="ctl" id="optSec">
+          <div class="sec-label">4. 인쇄 옵션</div>
+          <div class="ctl-options">
+            <div class="toggle-row" id="fontRow">
+              <span>글씨 크기</span>
+              <div class="pill-switch" id="fontSwitch" role="group" aria-label="글씨 크기">
+                <button type="button" data-font="big" class="on">큰 글씨 (5~7세)</button>
+                <button type="button" data-font="normal">보통 (초등)</button>
+              </div>
+            </div>
+            <div class="toggle-row" id="metaRow">
+              <span>이름 · 날짜 · 별 스티커 칸</span>
+              <button type="button" class="switch on" id="metaSwitch" role="switch" aria-checked="true" aria-label="이름 · 날짜 · 별 스티커 칸"></button>
+            </div>
+            <div class="toggle-row" id="hintRow">
+              <span>훈·음 · 뜻 힌트</span>
+              <button type="button" class="switch on" id="hintSwitch" role="switch" aria-checked="true" aria-label="훈·음 · 뜻 힌트"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="aside-actions">
+        <button type="button" class="btn-regen" id="btnRegen">🔄 같은 단계 새 문제 뽑기</button>
+        <button type="button" class="btn-save" id="btnPrint">🖨️ 이대로 A4 PDF 저장 · 인쇄</button>
+      </div>
+    </aside>
+
+    <section class="canvas" id="canvas">
+      <div class="preview-bar" id="previewBar">
+        <span>미리보기 · 1 / 1 페이지 (A4 세로 210×297mm)</span>
+        <span id="pbRight"></span>
+      </div>
+      <div class="paper-frame" id="paperFrame">
+        <article class="paper" id="paper" data-size="big" data-theme="s1">
+          <div class="sheet" id="sheet"></div>
+        </article>
+      </div>
+      <div class="canvas-hint">
+        💡 인쇄 창에서 ‘PDF로 저장’을 고르면 A4 PDF 파일로도 저장돼요. 색이 그대로 나오도록 ‘배경 그래픽’이 켜져 있는지 확인해 주세요.<br>
+        함께 쓰면 좋아요 · <a href="https://cikhan.github.io/hangul-print/" target="_blank" rel="noopener">📘 한글 프린트</a> · <a href="https://cikhan.github.io/english-print/" target="_blank" rel="noopener">🔤 영어 프린트</a> · <a href="https://cikhan.github.io/japanese-print/" target="_blank" rel="noopener">🌸 일본어 프린트</a> · <a href="https://cikhan.github.io/korea-history/" target="_blank" rel="noopener">🏛 한국사 놀이터</a>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     난수(시드 고정) 도우미
+     ========================================================= */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rng) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function sample(arr, n, rng) { return shuffle(arr, rng).slice(0, n); }
+  /* 원래 순서를 지켜서 n개 고르기 */
+  function pickOrdered(arr, n, rng) {
+    if (n >= arr.length) return arr.slice();
+    var idx = arr.map(function (_, i) { return i; });
+    var chosen = [];
+    for (var k = 0; k < n; k++) {
+      var j = k + Math.floor(rng() * (idx.length - k));
+      var tmp = idx[k]; idx[k] = idx[j]; idx[j] = tmp;
+      chosen.push(idx[k]);
+    }
+    chosen.sort(function (a, b) { return a - b; });
+    return chosen.map(function (i) { return arr[i]; });
+  }
+  function derange(list, original, rng) {
+    var out = shuffle(list, rng);
+    var n = out.length;
+    for (var pass = 0; pass < 3; pass++) {
+      var fixed = false;
+      for (var i = 0; i < n; i++) {
+        if (out[i] === original[i]) {
+          fixed = true;
+          for (var t = 0; t < n * 2; t++) {
+            var j = Math.floor(rng() * n);
+            if (j === i) continue;
+            if (out[j] === original[i] || out[i] === original[j]) continue;
+            var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+            break;
+          }
+        }
+      }
+      if (!fixed) break;
+    }
+    if (out.some(function (x, i) { return x === original[i]; })) {
+      var rot = out.slice(1).concat(out.slice(0, 1));
+      if (!rot.some(function (x, i) { return x === original[i]; })) out = rot;
+    }
+    return out;
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* =========================================================
+     학습 데이터 (build.py 가 data.py 에서 생성해 넣음)
+     ========================================================= */
+  var S1_BUNDLES = [{"label":"숫자 一~十","items":[{"c":"一","h":"한","e":"일","s":1,"w":"一日","wk":"일일"},{"c":"二","h":"두","e":"이","s":2,"w":"二月","wk":"이월"},{"c":"三","h":"석","e":"삼","s":3,"w":"三月","wk":"삼월"},{"c":"四","h":"넷","e":"사","s":5,"w":"四月","wk":"사월"},{"c":"五","h":"다섯","e":"오","s":4,"w":"五月","wk":"오월"},{"c":"六","h":"여섯","e":"륙","s":4,"w":"六十","wk":"육십","alt":"육"},{"c":"七","h":"일곱","e":"칠","s":2,"w":"七月","wk":"칠월"},{"c":"八","h":"여덟","e":"팔","s":2,"w":"八月","wk":"팔월"},{"c":"九","h":"아홉","e":"구","s":2,"w":"九月","wk":"구월"},{"c":"十","h":"열","e":"십","s":2,"w":"十字","wk":"십자"}]},{"label":"요일 日·月·火…","items":[{"c":"日","h":"날","e":"일","s":4,"w":"生日","wk":"생일"},{"c":"月","h":"달","e":"월","s":4,"w":"日月","wk":"일월"},{"c":"火","h":"불","e":"화","s":4,"w":"火山","wk":"화산"},{"c":"水","h":"물","e":"수","s":4,"w":"水道","wk":"수도"},{"c":"木","h":"나무","e":"목","s":4,"w":"木馬","wk":"목마"},{"c":"金","h":"쇠","e":"금","s":8,"w":"黃金","wk":"황금"},{"c":"土","h":"흙","e":"토","s":3,"w":"土地","wk":"토지"}]},{"label":"자연 山·川·人","items":[{"c":"山","h":"뫼","e":"산","s":3,"w":"登山","wk":"등산"},{"c":"川","h":"내","e":"천","s":3,"w":"山川","wk":"산천"},{"c":"人","h":"사람","e":"인","s":2,"w":"人口","wk":"인구"}]}];
+  var S2_BUNDLES = [{"label":"가족 10자","items":[{"c":"父","h":"아비","e":"부","s":4,"w":"父母","wk":"부모"},{"c":"母","h":"어미","e":"모","s":5,"w":"父母","wk":"부모"},{"c":"子","h":"아들","e":"자","s":3,"w":"父子","wk":"부자"},{"c":"女","h":"계집","e":"녀","s":3,"w":"少女","wk":"소녀","alt":"여"},{"c":"家","h":"집","e":"가","s":10,"w":"家族","wk":"가족"},{"c":"族","h":"겨레","e":"족","s":11,"w":"家族","wk":"가족"},{"c":"姓","h":"성","e":"성","s":8,"w":"姓名","wk":"성명"},{"c":"名","h":"이름","e":"명","s":6,"w":"姓名","wk":"성명"},{"c":"兄","h":"형","e":"형","s":5,"w":"兄弟","wk":"형제"},{"c":"弟","h":"아우","e":"제","s":7,"w":"兄弟","wk":"형제"}]},{"label":"몸 10자","items":[{"c":"身","h":"몸","e":"신","s":7,"w":"身體","wk":"신체"},{"c":"首","h":"머리","e":"수","s":9,"w":"首都","wk":"수도"},{"c":"手","h":"손","e":"수","s":4,"w":"手足","wk":"수족"},{"c":"足","h":"발","e":"족","s":7,"w":"手足","wk":"수족"},{"c":"目","h":"눈","e":"목","s":5,"w":"目的","wk":"목적"},{"c":"耳","h":"귀","e":"이","s":6,"w":"耳目","wk":"이목"},{"c":"口","h":"입","e":"구","s":3,"w":"入口","wk":"입구"},{"c":"心","h":"마음","e":"심","s":4,"w":"中心","wk":"중심"},{"c":"力","h":"힘","e":"력","s":2,"w":"努力","wk":"노력","alt":"역"},{"c":"生","h":"날","e":"생","s":5,"w":"先生","wk":"선생"}]},{"label":"자연 10자","items":[{"c":"天","h":"하늘","e":"천","s":4,"w":"天地","wk":"천지"},{"c":"地","h":"땅","e":"지","s":6,"w":"土地","wk":"토지"},{"c":"花","h":"꽃","e":"화","s":8,"w":"花草","wk":"화초"},{"c":"草","h":"풀","e":"초","s":10,"w":"花草","wk":"화초"},{"c":"石","h":"돌","e":"석","s":5,"w":"寶石","wk":"보석"},{"c":"空","h":"빌","e":"공","s":8,"w":"空氣","wk":"공기"},{"c":"江","h":"강","e":"강","s":6,"w":"江山","wk":"강산"},{"c":"海","h":"바다","e":"해","s":10,"w":"海水","wk":"해수"},{"c":"風","h":"바람","e":"풍","s":9,"w":"風水","wk":"풍수"},{"c":"雨","h":"비","e":"우","s":8,"w":"風雨","wk":"풍우"}]},{"label":"학교 10자","items":[{"c":"學","h":"배울","e":"학","s":16,"w":"學校","wk":"학교"},{"c":"校","h":"학교","e":"교","s":10,"w":"學校","wk":"학교"},{"c":"先","h":"먼저","e":"선","s":6,"w":"先生","wk":"선생"},{"c":"師","h":"스승","e":"사","s":10,"w":"教師","wk":"교사"},{"c":"友","h":"벗","e":"우","s":4,"w":"友情","wk":"우정"},{"c":"文","h":"글월","e":"문","s":4,"w":"文字","wk":"문자"},{"c":"字","h":"글자","e":"자","s":6,"w":"文字","wk":"문자"},{"c":"書","h":"글","e":"서","s":10,"w":"讀書","wk":"독서"},{"c":"讀","h":"읽을","e":"독","s":22,"w":"讀書","wk":"독서"},{"c":"筆","h":"붓","e":"필","s":12,"w":"鉛筆","wk":"연필"}]},{"label":"방향 10자","items":[{"c":"上","h":"윗","e":"상","s":3,"w":"上下","wk":"상하"},{"c":"下","h":"아래","e":"하","s":3,"w":"下車","wk":"하차"},{"c":"左","h":"왼","e":"좌","s":5,"w":"左右","wk":"좌우"},{"c":"右","h":"오른","e":"우","s":5,"w":"左右","wk":"좌우"},{"c":"前","h":"앞","e":"전","s":9,"w":"前後","wk":"전후"},{"c":"後","h":"뒤","e":"후","s":9,"w":"午後","wk":"오후"},{"c":"東","h":"동녘","e":"동","s":8,"w":"東西","wk":"동서"},{"c":"西","h":"서녘","e":"서","s":6,"w":"東西","wk":"동서"},{"c":"南","h":"남녘","e":"남","s":9,"w":"南北","wk":"남북"},{"c":"北","h":"북녘","e":"북","s":5,"w":"南北","wk":"남북"}]}];
+  var S4_BUNDLES = [{"label":"계절·날 10자","items":[{"c":"春","h":"봄","e":"춘","s":9,"w":"立春","wk":"입춘"},{"c":"夏","h":"여름","e":"하","s":10,"w":"夏至","wk":"하지"},{"c":"秋","h":"가을","e":"추","s":9,"w":"秋夕","wk":"추석"},{"c":"冬","h":"겨울","e":"동","s":5,"w":"冬眠","wk":"동면"},{"c":"雪","h":"눈","e":"설","s":11,"w":"白雪","wk":"백설"},{"c":"雲","h":"구름","e":"운","s":12,"w":"白雲","wk":"백운"},{"c":"夕","h":"저녁","e":"석","s":3,"w":"朝夕","wk":"조석"},{"c":"朝","h":"아침","e":"조","s":12,"w":"朝食","wk":"조식"},{"c":"年","h":"해","e":"년","s":6,"w":"少年","wk":"소년","alt":"연"},{"c":"時","h":"때","e":"시","s":10,"w":"時計","wk":"시계"}]},{"label":"동물 10자","items":[{"c":"牛","h":"소","e":"우","s":4,"w":"牛乳","wk":"우유"},{"c":"羊","h":"양","e":"양","s":6,"w":"羊毛","wk":"양모"},{"c":"馬","h":"말","e":"마","s":10,"w":"白馬","wk":"백마"},{"c":"鳥","h":"새","e":"조","s":11,"w":"白鳥","wk":"백조"},{"c":"魚","h":"물고기","e":"어","s":11,"w":"人魚","wk":"인어"},{"c":"犬","h":"개","e":"견","s":4,"w":"愛犬","wk":"애견"},{"c":"虎","h":"범","e":"호","s":8,"w":"白虎","wk":"백호"},{"c":"象","h":"코끼리","e":"상","s":12,"w":"象牙","wk":"상아"},{"c":"龍","h":"용","e":"룡","s":16,"w":"恐龍","wk":"공룡","alt":"용"},{"c":"羽","h":"깃","e":"우","s":6,"w":"羽毛","wk":"우모"}]},{"label":"색·빛 10자","items":[{"c":"白","h":"흰","e":"백","s":5,"w":"白色","wk":"백색"},{"c":"黑","h":"검을","e":"흑","s":12,"w":"黑白","wk":"흑백"},{"c":"赤","h":"붉을","e":"적","s":7,"w":"赤色","wk":"적색"},{"c":"靑","h":"푸를","e":"청","s":8,"w":"靑山","wk":"청산"},{"c":"黃","h":"누를","e":"황","s":12,"w":"黃金","wk":"황금"},{"c":"色","h":"빛","e":"색","s":6,"w":"金色","wk":"금색"},{"c":"光","h":"빛","e":"광","s":6,"w":"光明","wk":"광명"},{"c":"明","h":"밝을","e":"명","s":8,"w":"光明","wk":"광명"},{"c":"暗","h":"어두울","e":"암","s":13,"w":"暗算","wk":"암산"},{"c":"美","h":"아름다울","e":"미","s":9,"w":"美人","wk":"미인"}]},{"label":"동작 10자","items":[{"c":"走","h":"달릴","e":"주","s":7,"w":"競走","wk":"경주"},{"c":"步","h":"걸음","e":"보","s":7,"w":"散步","wk":"산보"},{"c":"飛","h":"날","e":"비","s":9,"w":"飛行機","wk":"비행기"},{"c":"立","h":"설","e":"립","s":5,"w":"國立","wk":"국립","alt":"입"},{"c":"休","h":"쉴","e":"휴","s":6,"w":"休息","wk":"휴식"},{"c":"食","h":"먹을","e":"식","s":9,"w":"食事","wk":"식사"},{"c":"飮","h":"마실","e":"음","s":13,"w":"飮料","wk":"음료"},{"c":"見","h":"볼","e":"견","s":7,"w":"見學","wk":"견학"},{"c":"聞","h":"들을","e":"문","s":14,"w":"新聞","wk":"신문"},{"c":"言","h":"말씀","e":"언","s":7,"w":"言語","wk":"언어"}]},{"label":"마음 10자","items":[{"c":"愛","h":"사랑","e":"애","s":13,"w":"愛國","wk":"애국"},{"c":"恩","h":"은혜","e":"은","s":10,"w":"恩人","wk":"은인"},{"c":"感","h":"느낄","e":"감","s":13,"w":"感謝","wk":"감사"},{"c":"思","h":"생각할","e":"사","s":9,"w":"思考","wk":"사고"},{"c":"信","h":"믿을","e":"신","s":9,"w":"通信","wk":"통신"},{"c":"和","h":"화할","e":"화","s":8,"w":"平和","wk":"평화"},{"c":"樂","h":"풍류","e":"악","s":15,"w":"音樂","wk":"음악","alt":"락"},{"c":"喜","h":"기쁠","e":"희","s":12,"w":"喜劇","wk":"희극"},{"c":"悲","h":"슬플","e":"비","s":12,"w":"悲劇","wk":"비극"},{"c":"笑","h":"웃을","e":"소","s":10,"w":"微笑","wk":"미소"}]}];
+  function __flat(bs) { var a = []; bs.forEach(function (b) { a = a.concat(b.items); }); return a; }
+  var S1_ALL = __flat(S1_BUNDLES), S2_ALL = __flat(S2_BUNDLES), S4_ALL = __flat(S4_BUNDLES);
+  var ALL120 = S1_ALL.concat(S2_ALL, S4_ALL);
+  var W3 = [{"w":"學校","r":"학교","m":"글을 배우는 곳","g":0},{"w":"先生","r":"선생","m":"학생을 가르치는 사람","g":0},{"w":"學生","r":"학생","m":"학교에서 배우는 아이","g":0},{"w":"家族","r":"가족","m":"한집안 사람들","g":0},{"w":"父母","r":"부모","m":"아버지와 어머니","g":0},{"w":"兄弟","r":"형제","m":"형과 아우","g":0},{"w":"手足","r":"수족","m":"손과 발","g":1},{"w":"火山","r":"화산","m":"불을 뿜는 산","g":1},{"w":"天地","r":"천지","m":"하늘과 땅","g":1},{"w":"日月","r":"일월","m":"해와 달","g":1},{"w":"江山","r":"강산","m":"강과 산","g":1},{"w":"靑山","r":"청산","m":"푸른 산","g":1},{"w":"上下","r":"상하","m":"위와 아래","g":2},{"w":"左右","r":"좌우","m":"왼쪽과 오른쪽","g":2},{"w":"前後","r":"전후","m":"앞과 뒤","g":2},{"w":"東西","r":"동서","m":"동쪽과 서쪽","g":2},{"w":"南北","r":"남북","m":"남쪽과 북쪽","g":2},{"w":"文字","r":"문자","m":"글자","g":2},{"w":"讀書","r":"독서","m":"책을 읽음","g":3},{"w":"時間","r":"시간","m":"흐르는 때","g":3},{"w":"生日","r":"생일","m":"태어난 날","g":3},{"w":"午前","r":"오전","m":"낮 열두 시보다 앞","g":3},{"w":"午後","r":"오후","m":"낮 열두 시보다 뒤","g":3},{"w":"飮食","r":"음식","m":"마시고 먹는 것","g":3},{"w":"秋夕","r":"추석","m":"가을 저녁의 명절","g":4},{"w":"白鳥","r":"백조","m":"흰 새","g":4},{"w":"登山","r":"등산","m":"산에 오름","g":4},{"w":"水道","r":"수도","m":"물이 흐르는 길","g":4},{"w":"韓國","r":"한국","m":"우리나라","g":4},{"w":"日本","r":"일본","m":"동쪽 이웃 나라","g":4}];
+  var S3_BUNDLE_LABELS = ["학교·가족","몸·자연","방향·글","읽기·때","나라·산·물"];
+  var W4 = [{"w":"春夏秋冬","m":"봄·여름·가을·겨울 (사계절)","b":[0,1,2,3]},{"w":"白雪","m":"흰 눈","b":[1]},{"w":"白雲","m":"흰 구름","b":[1]},{"w":"朝夕","m":"아침과 저녁","b":[0,1]},{"w":"朝食","m":"아침 식사","b":[0]},{"w":"新年","m":"새해","b":[1]},{"w":"時計","m":"시간을 재는 기계","b":[0]},{"w":"白馬","m":"흰 말","b":[1]},{"w":"白鳥","m":"흰 새 (백조)","b":[1]},{"w":"牛乳","m":"소의 젖","b":[0]},{"w":"羊毛","m":"양의 털","b":[0]},{"w":"人魚","m":"사람처럼 생긴 물고기","b":[1]},{"w":"愛犬","m":"사랑하는 개","b":[1]},{"w":"白虎","m":"흰 호랑이","b":[1]},{"w":"象牙","m":"코끼리의 이","b":[0]},{"w":"恐龍","m":"아주 먼 옛날의 큰 동물","b":[1]},{"w":"羽毛","m":"새의 깃과 털","b":[0]},{"w":"白色","m":"흰색","b":[0]},{"w":"黑白","m":"검정과 흰색","b":[0]},{"w":"赤色","m":"빨간색","b":[0]},{"w":"靑山","m":"푸른 산","b":[0]},{"w":"黃金","m":"귀하고 값진 금","b":[0]},{"w":"金色","m":"금빛 색","b":[1]},{"w":"光明","m":"밝은 빛","b":[0,1]},{"w":"暗算","m":"머릿속으로 하는 계산","b":[0]},{"w":"美人","m":"아름다운 사람","b":[0]},{"w":"飛行機","m":"하늘을 나는 탈것","b":[0]},{"w":"散步","m":"천천히 걸어 다님","b":[1]},{"w":"國立","m":"나라가 세운 것","b":[1]},{"w":"休息","m":"잠시 쉼","b":[0]},{"w":"食事","m":"밥을 먹음","b":[0]},{"w":"飮料","m":"마시는 것 (음료)","b":[0]},{"w":"見學","m":"현장에 가서 보고 배움","b":[0]},{"w":"新聞","m":"새 소식을 적은 종이","b":[1]},{"w":"言語","m":"말","b":[0]},{"w":"愛國","m":"나라를 사랑함","b":[0]},{"w":"恩人","m":"은혜를 베푼 사람","b":[0]},{"w":"感謝","m":"고마워함","b":[0]},{"w":"思考","m":"생각하고 헤아림","b":[0]},{"w":"通信","m":"소식이나 편지를 주고받음","b":[1]},{"w":"平和","m":"다투지 않고 평온함","b":[1]},{"w":"音樂","m":"소리로 즐기는 예술","b":[1]},{"w":"喜劇","m":"웃기는 연극","b":[0]},{"w":"悲劇","m":"슬픈 연극","b":[0]},{"w":"微笑","m":"살짝 웃음","b":[1]},{"w":"競走","m":"달리기 시합","b":[1]}];
+  var RADICALS = [{"r":"亻","n":"사람인변","m":"사람 인","ex":"休 信","o":"人"},{"r":"氵","n":"삼수변","m":"물 수","ex":"江 海","o":"水"},{"r":"木","n":"나무 목","m":"나무 목","ex":"校","o":"木"},{"r":"口","n":"입 구","m":"입 구","ex":"名 兄","o":"口"},{"r":"日","n":"날 일","m":"날 일","ex":"時 明 春","o":"日"},{"r":"月","n":"달 월","m":"달 월","ex":"朝","o":"月"},{"r":"火","n":"불 화","m":"불 화","ex":"火","o":"火"},{"r":"土","n":"흙 토","m":"흙 토","ex":"地","o":"土"}];
+  var RQ = [{"c":"江","a":"氵","ch":["氵","木","口"]},{"c":"海","a":"氵","ch":["氵","月","日"]},{"c":"校","a":"木","ch":["木","氵","土"]},{"c":"休","a":"亻","ch":["亻","氵","口"]},{"c":"信","a":"亻","ch":["亻","氵","土"]},{"c":"名","a":"口","ch":["口","日","木"]},{"c":"兄","a":"口","ch":["口","土","木"]},{"c":"時","a":"日","ch":["日","月","木"]},{"c":"明","a":"日","ch":["日","氵","土"]},{"c":"春","a":"日","ch":["日","氵","土"]},{"c":"朝","a":"月","ch":["月","亻","土"]},{"c":"地","a":"土","ch":["土","日","口"]}];
+  var READ = {"一":"한 일","二":"두 이","三":"석 삼","四":"넷 사","五":"다섯 오","六":"여섯 륙","七":"일곱 칠","八":"여덟 팔","九":"아홉 구","十":"열 십","日":"날 일","月":"달 월","火":"불 화","水":"물 수","木":"나무 목","金":"쇠 금","土":"흙 토","山":"뫼 산","川":"내 천","人":"사람 인","父":"아비 부","母":"어미 모","子":"아들 자","女":"계집 녀","家":"집 가","族":"겨레 족","姓":"성 성","名":"이름 명","兄":"형 형","弟":"아우 제","身":"몸 신","首":"머리 수","手":"손 수","足":"발 족","目":"눈 목","耳":"귀 이","口":"입 구","心":"마음 심","力":"힘 력","生":"날 생","天":"하늘 천","地":"땅 지","花":"꽃 화","草":"풀 초","石":"돌 석","空":"빌 공","江":"강 강","海":"바다 해","風":"바람 풍","雨":"비 우","學":"배울 학","校":"학교 교","先":"먼저 선","師":"스승 사","友":"벗 우","文":"글월 문","字":"글자 자","書":"글 서","讀":"읽을 독","筆":"붓 필","上":"윗 상","下":"아래 하","左":"왼 좌","右":"오른 우","前":"앞 전","後":"뒤 후","東":"동녘 동","西":"서녘 서","南":"남녘 남","北":"북녘 북","春":"봄 춘","夏":"여름 하","秋":"가을 추","冬":"겨울 동","雪":"눈 설","雲":"구름 운","夕":"저녁 석","朝":"아침 조","年":"해 년","時":"때 시","牛":"소 우","羊":"양 양","馬":"말 마","鳥":"새 조","魚":"물고기 어","犬":"개 견","虎":"범 호","象":"코끼리 상","龍":"용 룡","羽":"깃 우","白":"흰 백","黑":"검을 흑","赤":"붉을 적","靑":"푸를 청","黃":"누를 황","色":"빛 색","光":"빛 광","明":"밝을 명","暗":"어두울 암","美":"아름다울 미","走":"달릴 주","步":"걸음 보","飛":"날 비","立":"설 립","休":"쉴 휴","食":"먹을 식","飮":"마실 음","見":"볼 견","聞":"들을 문","言":"말씀 언","愛":"사랑 애","恩":"은혜 은","感":"느낄 감","思":"생각할 사","信":"믿을 신","和":"화할 화","樂":"풍류 악","喜":"기쁠 희","悲":"슬플 비","笑":"웃을 소","間":"사이 간","午":"낮 오","韓":"나라 한","國":"나라 국","登":"오를 등","道":"길 도","本":"근본 본","少":"젊을 소","新":"새 신","計":"셀 계","都":"도읍 도","乳":"젖 유","毛":"털 모","料":"헤아릴 료","劇":"연극 극","微":"작을 미","謝":"사례할 사","考":"생각할 고","散":"흩어질 산","競":"겨룰 경","算":"셈 산","半":"반 반","行":"다닐 행","機":"틀 기","息":"쉴 식","事":"일 사","語":"말씀 어","平":"평평할 평","通":"통할 통","音":"소리 음","恐":"두려울 공","體":"몸 체","的":"과녁 적","寶":"보배 보","氣":"기운 기","教":"가르칠 교","情":"뜻 정","鉛":"납 연"};
+
+  function reading(e) { return e.h + ' ' + e.e; }
+  function readingHtml(e) {
+    return esc(e.h + ' ' + e.e) + (e.alt ? '<span class="alt">(' + esc(e.alt) + ')</span>' : '');
+  }
+  function sameRead(a, b) { return reading(a) === reading(b); }
+  function hasAlt(e) { return !!e.alt; }
+
+  var S1_CHIPS = S1_BUNDLES.map(function (b) { return { label: b.label, items: b.items }; }).concat([{ label: '랜덤 섞기', items: null }]);
+  var S2_CHIPS = S2_BUNDLES.map(function (b) { return { label: b.label, items: b.items }; }).concat([{ label: '랜덤 섞기', items: null }]);
+  var S4_CHIPS = S4_BUNDLES.map(function (b) { return { label: b.label, items: b.items }; }).concat([{ label: '랜덤 섞기', items: null }]);
+  var S3_CHIPS = S3_BUNDLE_LABELS.map(function (lb, gi) {
+    return { label: lb, items: W3.filter(function (w) { return w.g === gi; }) };
+  }).concat([{ label: '랜덤 섞기', items: null }]);
+  var S5_CHIPS = [
+    { label: '1단계 20자', items: S1_ALL },
+    { label: '2단계 50자', items: S2_ALL },
+    { label: '4단계 50자', items: S4_ALL },
+    { label: '전체 120자 섞기', items: ALL120 }
+  ];
+
+  var STAGES = [
+    { id: 1, name: '첫 그림·숫자 한자', tag: '一~十 · 요일 · 자연 20자' },
+    { id: 2, name: '초등 기초 한자 50자', tag: '가족·몸·자연·학교·방향' },
+    { id: 3, name: '두 글자 한자어·부수', tag: '한자어 30개 · 부수 8개' },
+    { id: 4, name: '초등 실력 한자 50자', tag: '계절·동물·색·동작·마음' },
+    { id: 5, name: '한자 단어 카드', tag: '2×4 잘라 쓰기' }
+  ];
+  var STAGE_META = {
+    1: { chipLabel: '2. 한자 묶음 고르기 (숫자 · 요일 · 자연)' },
+    2: { chipLabel: '2. 10자씩 묶음 고르기' },
+    3: { chipLabel: '2. 한자어 묶음 고르기' },
+    4: { chipLabel: '2. 10자씩 묶음 고르기' },
+    5: { chipLabel: '2. 카드 묶음 고르기' }
+  };
+  function chipsForStage(stage) {
+    if (stage === 1) return S1_CHIPS;
+    if (stage === 2) return S2_CHIPS;
+    if (stage === 3) return S3_CHIPS;
+    if (stage === 4) return S4_CHIPS;
+    return S5_CHIPS;
+  }
+  function modeLabels() {
+    var s = state.stage;
+    if (s === 1) return ['한자 보기', '4칸 격자 따라쓰기', '훈·음 선긋기', '빈칸 채우기'];
+    if (s === 2) return ['한자·훈음 보기', '4칸 격자 따라쓰기', '훈·음 고르기', '한자 찾기'];
+    if (s === 3) return ['한자어 보기', '한자어·뜻 선긋기', '빈칸 채우기', '부수 찾기'];
+    if (s === 4) return ['한자 읽기 카드', '4칸 격자 따라쓰기', '훈·음 연결', '생활 단어 빈칸'];
+    return null;
+  }
+
+  /* =========================================================
+     상태
+     ========================================================= */
+  var DEFAULT_SEED = 261229;
+  var state = { stage: 1, chipIdx: 0, modes: [true, true, true, true], font: 'big', meta: true, hint: true, seed: DEFAULT_SEED };
+  var STORE_KEY = 'hanjaPrint.v1';
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return null;
+      var out = {
+        stage: [1, 2, 3, 4, 5].indexOf(s.stage) >= 0 ? s.stage : 1,
+        chipIdx: 0,
+        modes: Array.isArray(s.modes) && s.modes.length === 4 ? s.modes.map(Boolean) : [true, true, true, true],
+        font: s.font === 'normal' ? 'normal' : 'big',
+        meta: typeof s.meta === 'boolean' ? s.meta : true,
+        hint: typeof s.hint === 'boolean' ? s.hint : true,
+        seed: typeof s.seed === 'number' ? (s.seed >>> 0) : DEFAULT_SEED
+      };
+      var max = chipsForStage(out.stage).length;
+      out.chipIdx = (typeof s.chipIdx === 'number' && s.chipIdx >= 0 && s.chipIdx < max) ? s.chipIdx : 0;
+      return out;
+    } catch (e) { return null; }
+  }
+
+  /* =========================================================
+     HTML 조각 만들기
+     ========================================================= */
+  /* 4칸 격자(십자 점선) 한 칸 — 글자 크기는 CSS 변수 하나로 모두 균일(고정) */
+  function kcellHtml(text, kind) {
+    return '<div class="kcell ' + kind + '"><span>' + esc(text) + '</span></div>';
+  }
+  /* 한자 따라쓰기: 한 줄에 7칸 — 보기 1 + 진한 점선 1 + 연한 점선 1 + 빈칸 4 */
+  function hanjaTraceGrid(entries) {
+    var kinds = ['model', 'guide', 'faint', 'blank', 'blank', 'blank', 'blank'];
+    return '<div class="kt-grid">' + entries.map(function (e) {
+      var label = (state.hint ? '<span class="kt-read">' + readingHtml(e) + '</span>' : '') +
+        '<span class="kt-stroke">' + e.s + '획</span>';
+      return '<div class="kt-line"><div class="kt-label">' + label + '</div>' +
+        '<div class="kt-row">' + kinds.map(function (k) { return kcellHtml(e.c, k); }).join('') + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function introCard(e) {
+    return '<div class="intro-card"><div class="i-hanja">' + e.c + '</div>' +
+      '<div class="i-strokes">' + e.s + '획</div>' +
+      (state.hint ? '<div class="i-read">' + readingHtml(e) + '</div>' : '') + '</div>';
+  }
+  function introRow(entries) {
+    var n = entries.length;
+    return '<div class="intro-row" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">' + entries.map(introCard).join('') + '</div>';
+  }
+  function matchGrid(leftHtml, rightHtml) {
+    return '<div class="match-grid">' +
+      '<div class="match-col left">' + leftHtml.map(function (h) { return '<div class="match-cell">' + h + '</div>'; }).join('') + '</div>' +
+      '<div class="match-col right">' + rightHtml.map(function (h) { return '<div class="match-cell">' + h + '</div>'; }).join('') + '</div>' +
+      '</div>';
+  }
+  function readCell(e) { return '<span class="m-read">' + readingHtml(e) + '</span>'; }
+  function meaningCell(w) { return '<span class="m-mean">' + esc(w.m) + '</span>'; }
+  function wordBlankHtml(word, bi) {
+    return Array.from(word).map(function (ch, i) {
+      return i === bi ? '<span class="qblank mini"></span>' : '<span>' + esc(ch) + '</span>';
+    }).join('');
+  }
+  function wordParts(w) {
+    return Array.from(w).map(function (ch) { return esc(READ[ch] || ch); }).join(' + ');
+  }
+
+  /* =========================================================
+     단계별 시트 빌더 (내용은 시드로 고정 → 옵션을 바꿔도 문제는 그대로)
+     ========================================================= */
+
+  /* ---------- 1단계: 첫 그림·숫자 한자 (20자) ---------- */
+  function pickExample(poolAll, excludeEntries, rng) {
+    var exReads = excludeEntries.map(reading);
+    var cands = poolAll.filter(function (e) { return exReads.indexOf(reading(e)) < 0; });
+    if (!cands.length) cands = poolAll;
+    return cands[Math.floor(rng() * cands.length)];
+  }
+  function seqItemHtml(cells, blankAt) {
+    return '<div class="quiz-item seq"><span class="seq-row">' + cells.map(function (ch, i) {
+      return i === blankAt ? '<span class="qblank"></span>' : '<span class="seq-tile">' + esc(ch) + '</span>';
+    }).join('') + '</span></div>';
+  }
+  function buildStage1(rng) {
+    var chip = S1_CHIPS[state.chipIdx];
+    var pool = chip.items || S1_ALL;
+    var k = Math.min(4, pool.length);
+    var chosen = pickOrdered(pool, k, rng);
+
+    var sections = [];
+    /* 0) 한자 보기 + 획수 */
+    sections.push({
+      on: state.modes[0],
+      title: '한자를 보고 획수를 세어 봐요',
+      body: introRow(chosen)
+    });
+    /* 1) 4칸 격자 따라쓰기 */
+    sections.push({
+      on: state.modes[1],
+      title: '4칸 격자에 한자를 따라 써 봐요',
+      body: hanjaTraceGrid(chosen)
+    });
+    /* 2) 훈·음 선긋기 */
+    var rightE = derange(shuffle(chosen, rng), chosen, rng);
+    sections.push({
+      on: state.modes[2],
+      title: '한자와 훈·음을 선으로 이어 보세요',
+      body: matchGrid(
+        chosen.map(function (e) { return '<span class="m-hanja">' + e.c + '</span>'; }),
+        rightE.map(readCell)
+      )
+    });
+    /* 3) 빈칸 채우기 — 순서에서 빠진 한자 */
+    var seqItems = [];
+    var chipIdx = state.chipIdx;
+    function numItem() {
+      var start = Math.floor(rng() * 6); /* 0..5 → 5칸 창 6개 */
+      var blankAt = Math.floor(rng() * 5);
+      var cells = [];
+      for (var i = 0; i < 5; i++) cells.push(S1_BUNDLES[0].items[start + i].c);
+      return { cells: cells, blankAt: blankAt, ans: cells[blankAt], kind: 'num' };
+    }
+    function dayItem(blankAt) {
+      var cells = S1_BUNDLES[1].items.map(function (e) { return e.c; });
+      return { cells: cells, blankAt: blankAt, ans: cells[blankAt], kind: 'day' };
+    }
+    function natureItem(blankAt) {
+      var cells = S1_BUNDLES[2].items.map(function (e) { return e.c; });
+      return { cells: cells, blankAt: blankAt, ans: cells[blankAt], kind: 'nature' };
+    }
+    var guard = 0;
+    if (chipIdx === 0) {
+      var starts = pickOrdered([0, 1, 2, 3, 4, 5], 4, rng);
+      seqItems = starts.map(function (st) {
+        var blankAt = Math.floor(rng() * 5);
+        var cells = []; for (var i = 0; i < 5; i++) cells.push(S1_BUNDLES[0].items[st + i].c);
+        return { cells: cells, blankAt: blankAt, ans: cells[blankAt] };
+      });
+    } else if (chipIdx === 1) {
+      var bpos = pickOrdered([0, 1, 2, 3, 4, 5, 6], 4, rng);
+      seqItems = bpos.map(function (bp) { return dayItem(bp); });
+    } else if (chipIdx === 2) {
+      seqItems = [natureItem(0), natureItem(1), natureItem(2)];
+    } else {
+      var used = {};
+      while (seqItems.length < 4 && guard++ < 60) {
+        var r = rng();
+        var it = r < 0.5 ? numItem() : (r < 0.85 ? dayItem(Math.floor(rng() * 7)) : natureItem(Math.floor(rng() * 3)));
+        if (used[it.ans]) continue;
+        used[it.ans] = 1;
+        seqItems.push(it);
+      }
+    }
+    var missing = seqItems.map(function (it) { return it.ans; });
+    sections.push({
+      on: state.modes[3],
+      title: '빈칸에 들어갈 한자를 순서대로 찾아 써 봐요',
+      body: '<div class="quiz-grid">' + seqItems.map(function (it) { return seqItemHtml(it.cells, it.blankAt); }).join('') + '</div>'
+    });
+
+    var ans = [];
+    if (state.modes[2]) ans.push('짝: ' + chosen.map(function (e) { return e.c + '-' + reading(e); }).join(', '));
+    if (state.modes[3]) ans.push('빈칸: ' + missing.join(' / '));
+    return {
+      kicker: '1단계 · 첫 그림·숫자 한자 (' + chip.label + ')',
+      title: '한자 ‘<span class="hj">' + chosen.map(function (e) { return e.c; }).join(' ') + '</span>’를 익혀요',
+      preview: '1단계 · ' + chip.label + ' (' + chosen.map(function (e) { return e.c; }).join(' ') + ')',
+      sections: sections,
+      answer: ans.join(' · '),
+      debug: {
+        type: 'stage1', chosen: chosen.map(function (e) { return e.c; }),
+        right: rightE.map(function (e) { return reading(e); }),
+        seq: seqItems.map(function (it) { return { cells: it.cells, blankAt: it.blankAt, ans: it.ans }; })
+      }
+    };
+  }
+
+  /* ---------- 2단계: 초등 기초 한자 50자 ---------- */
+  function buildStage2(rng) {
+    var chip = S2_CHIPS[state.chipIdx];
+    var pool = chip.items || S2_ALL;
+
+    var introE = pickOrdered(pool, 4, rng);
+    var traceE = pickOrdered(pool, 4, rng);
+
+    /* 훈·음 고르기 — 보기 예시 1곳에만 동그라미, 문제 카드에는 표시 없음 */
+    var quizE = pickOrdered(pool, 4, rng);
+    var quiz = quizE.map(function (e) {
+      var choices = [e];
+      var g = 0;
+      while (choices.length < 3 && g++ < 300) {
+        var d = pool[Math.floor(rng() * pool.length)];
+        if (choices.some(function (x) { return sameRead(x, d); })) continue;
+        choices.push(d);
+      }
+      g = 0;
+      while (choices.length < 3 && g++ < 300) {
+        var d2 = S2_ALL[Math.floor(rng() * S2_ALL.length)];
+        if (choices.some(function (x) { return sameRead(x, d2); })) continue;
+        choices.push(d2);
+      }
+      return { e: e, choices: shuffle(choices, rng).map(reading) };
+    });
+    var exE = pickExample(S2_ALL, quizE, rng);
+    var exChoices = [exE];
+    var exGuard = 0;
+    while (exChoices.length < 3 && exGuard++ < 300) {
+      var ed = S2_ALL[Math.floor(rng() * S2_ALL.length)];
+      if (exChoices.some(function (x) { return sameRead(x, ed); })) continue;
+      exChoices.push(ed);
+    }
+    exChoices = shuffle(exChoices, rng).map(reading);
+
+    /* 한자 찾기 — 보기 카드 1장만 미리 동그라미 */
+    var findPool = pool.filter(function (e) { return !quizE.some(function (q) { return q.e.c === e.c; }); });
+    if (!findPool.length) findPool = pool;
+    var target = findPool[Math.floor(rng() * findPool.length)];
+    var distPool = pool.filter(function (e) { return e.c !== target.c; });
+    var dist = shuffle(distPool, rng).slice(0, 4);
+    var restCards = [{ e: target, target: true }, { e: target, target: true }, { e: target, target: true }]
+      .concat(dist.map(function (e) { return { e: e, target: false }; }));
+    restCards = shuffle(restCards, rng);
+    var findCards = [{ e: target, target: true, example: true }].concat(restCards);
+
+    var sections = [];
+    sections.push({
+      on: state.modes[0],
+      title: '한자와 훈·음을 소리 내어 읽어 봐요',
+      body: introRow(introE)
+    });
+    sections.push({
+      on: state.modes[1],
+      title: '4칸 격자에 한자를 따라 써 봐요',
+      body: hanjaTraceGrid(traceE)
+    });
+    sections.push({
+      on: state.modes[2],
+      title: '한자를 보고 알맞은 훈·음을 골라 봐요',
+      body: '<div class="fs-example"><span class="ex-badge">보기</span><span class="ex-hanja">' + exE.c + '</span><span class="ex-arrow">→</span><span class="ex-choices">' +
+        exChoices.map(function (r) { return '<span class="choice' + (r === reading(exE) ? ' circled' : '') + '">' + esc(r) + '</span>'; }).join('') + '</span></div>' +
+        '<div class="fs-grid">' + quiz.map(function (q) {
+          return '<div class="fs-card"><span class="fs-hanja">' + q.e.c + '</span><span class="fs-choices">' +
+            q.choices.map(function (r) { return '<span class="choice">' + esc(r) + '</span>'; }).join('') + '</span></div>';
+        }).join('') + '</div>'
+    });
+    sections.push({
+      on: state.modes[3],
+      title: '‘<span class="hj">' + target.c + '</span>’와 같은 한자를 찾아 동그라미 해 봐요',
+      body: '<div class="find-grid">' + findCards.map(function (c) {
+        return '<div class="find-card' + (c.example ? ' example' : '') + '">' +
+          (c.example ? '<span class="f-badge">보기</span>' : '') +
+          '<span class="f-hanja' + (c.example ? ' marked' : '') + '">' + c.e.c + '</span></div>';
+      }).join('') + '</div>'
+    });
+
+    var ans = [];
+    if (state.modes[2]) ans.push('훈·음: ' + quiz.map(function (q) { return q.e.c + '-' + reading(q.e); }).join(', '));
+    if (state.modes[3]) ans.push('찾기: ' + target.c + ' (보기 포함 4개)');
+    return {
+      kicker: '2단계 · 초등 기초 한자 (' + chip.label + ')',
+      title: '기초 한자 ‘<span class="hj">' + quizE.map(function (e) { return e.c; }).join(' ') + '</span>’를 익혀요',
+      preview: '2단계 · ' + chip.label + ' (' + quizE.map(function (e) { return e.c; }).join(' ') + ')',
+      sections: sections,
+      answer: ans.join(' · '),
+      debug: {
+        type: 'stage2', intro: introE.map(function (e) { return e.c; }), trace: traceE.map(function (e) { return e.c; }),
+        quiz: quiz.map(function (q) { return { c: q.e.c, read: reading(q.e), choices: q.choices }; }),
+        example: { c: exE.c, read: reading(exE), choices: exChoices },
+        findTarget: target.c,
+        findCards: findCards.map(function (c) { return { c: c.e.c, target: c.target, example: !!c.example }; })
+      }
+    };
+  }
+
+  /* ---------- 3단계: 두 글자 한자어 & 기초 부수 ---------- */
+  function buildStage3(rng) {
+    var chip = S3_CHIPS[state.chipIdx];
+    var pool = chip.items || W3;
+
+    var introW = pickOrdered(pool, 4, rng);
+    var matchW = pickOrdered(pool, 4, rng);
+    var rightM = derange(shuffle(matchW.map(function (w) { return w.m; }), rng), matchW.map(function (w) { return w.m; }), rng);
+    var blankW = pickOrdered(pool, 4, rng).map(function (w) {
+      var bi = Math.floor(rng() * 2);
+      return { w: w, bi: bi, ans: w.w[bi] };
+    });
+
+    /* 부수 찾기: 12문제 중 4개 → 첫 카드가 ‘보기’(정답 동그라미), 나머지 3개는 표시 없음 */
+    var rqPick = shuffle(RQ, rng).slice(0, 4).map(function (item, i) {
+      return { c: item.c, a: item.a, choices: shuffle(item.ch.slice(), rng), example: i === 0 };
+    });
+
+    var sections = [];
+    sections.push({
+      on: state.modes[0],
+      title: '두 글자의 뜻을 합쳐 한자어를 읽어 봐요',
+      body: '<div class="word-intro-row">' + introW.map(function (w) {
+        return '<div class="word-intro"><div class="wi-hanja">' + w.w + '</div>' +
+          (state.hint ? '<div class="wi-read">' + esc(w.r) + '</div><div class="wi-ko">' + esc(w.m) + '</div><div class="wi-parts">' + wordParts(w.w) + '</div>' : '') + '</div>';
+      }).join('') + '</div>'
+    });
+    sections.push({
+      on: state.modes[1],
+      title: '한자어와 뜻을 선으로 이어 보세요',
+      body: matchGrid(
+        matchW.map(function (w) { return '<span class="m-hanja">' + w.w + '</span>'; }),
+        rightM.map(function (m) { return '<span class="m-mean">' + esc(m) + '</span>'; })
+      )
+    });
+    sections.push({
+      on: state.modes[2],
+      title: '뜻을 보고 빈칸에 들어갈 한자를 써 봐요',
+      body: '<div class="quiz-grid">' + blankW.map(function (b, k) {
+        return '<div class="quiz-item wblank"><span class="wb-main"><span class="wb-word">' + wordBlankHtml(b.w.w, b.bi) + '</span>' +
+          (state.hint ? '<span class="wb-ko">' + esc(b.w.m) + '</span>' : '') + '</span></div>';
+      }).join('') + '</div>'
+    });
+    sections.push({
+      on: state.modes[3],
+      title: '한자에서 기초 부수를 찾아 동그라미 해 봐요',
+      body: '<div class="rad-row">' + RADICALS.map(function (r) {
+        return '<div class="rad-card"><div class="rad-glyph">' + r.r + '</div><div class="rad-name">' + esc(r.n) + '</div><div class="rad-meaning">' + esc(r.m) + (r.o && r.o !== r.r ? ' · ' + r.o : '') + '</div></div>';
+      }).join('') + '</div>' +
+        '<div class="rq-grid">' + rqPick.map(function (q) {
+          return '<div class="rq-card' + (q.example ? ' example' : '') + '">' +
+            (q.example ? '<span class="f-badge">보기</span>' : '') +
+            '<span class="rq-hanja">' + q.c + '</span><span class="rq-choices">' +
+            q.choices.map(function (ch) { return '<span class="rq-choice' + (q.example && ch === q.a ? ' circled' : '') + '">' + ch + '</span>'; }).join('') +
+            '</span></div>';
+        }).join('') + '</div>'
+    });
+
+    var ans = [];
+    if (state.modes[1]) ans.push('짝: ' + matchW.map(function (w) { return w.w + '-' + w.m; }).join(', '));
+    if (state.modes[2]) ans.push('빈칸: ' + blankW.map(function (b) { return b.w.w + '→' + b.ans; }).join(', '));
+    if (state.modes[3]) ans.push('부수: ' + rqPick.map(function (q) { return q.c + '-' + q.a; }).join(', '));
+    return {
+      kicker: '3단계 · 두 글자 한자어 & 기초 부수 (' + chip.label + ')',
+      title: '두 글자 한자어로 뜻을 합쳐요',
+      preview: '3단계 · ' + chip.label + ' (' + introW.map(function (w) { return w.w; }).join(' ') + ')',
+      sections: sections,
+      answer: ans.join(' · '),
+      debug: {
+        type: 'stage3',
+        intro: introW.map(function (w) { return w.w; }),
+        match: matchW.map(function (w) { return w.w; }),
+        rightM: rightM,
+        blanks: blankW.map(function (b) { return { w: b.w.w, bi: b.bi, ans: b.ans }; }),
+        rq: rqPick.map(function (q) { return { c: q.c, a: q.a, choices: q.choices, example: q.example }; })
+      }
+    };
+  }
+
+  /* ---------- 4단계: 초등 실력 한자 50자 ---------- */
+  function buildStage4(rng) {
+    var chip = S4_CHIPS[state.chipIdx];
+    var pool = chip.items || S4_ALL;
+
+    var introE = pickOrdered(pool, 4, rng);
+    var traceE = pickOrdered(pool, 4, rng);
+    var matchE = pickOrdered(pool, 4, rng);
+    var matchReads = matchE.map(reading);
+    var rightR = derange(shuffle(matchReads, rng), matchReads, rng);
+
+    /* 생활 단어 빈칸 — 46단어 중 서로 다른 4단어 */
+    var wIdx = pickOrdered(W4.map(function (_, i) { return i; }), 4, rng);
+    var wordBlanks = wIdx.map(function (i) {
+      var g = W4[i];
+      var bi = g.b[Math.floor(rng() * g.b.length)];
+      return { w: g.w, m: g.m, bi: bi, ans: g.w[bi] };
+    });
+
+    var sections = [];
+    sections.push({
+      on: state.modes[0],
+      title: '한자와 훈·음을 소리 내어 읽어 봐요',
+      body: introRow(introE)
+    });
+    sections.push({
+      on: state.modes[1],
+      title: '4칸 격자에 한자를 따라 써 봐요',
+      body: hanjaTraceGrid(traceE)
+    });
+    sections.push({
+      on: state.modes[2],
+      title: '한자와 훈·음을 선으로 이어 보세요',
+      body: matchGrid(
+        matchE.map(function (e) { return '<span class="m-hanja">' + e.c + '</span>'; }),
+        rightR.map(function (r) {
+          var e0 = matchE.filter(function (e) { return reading(e) === r; })[0];
+          return '<span class="m-read">' + esc(r) + (e0 && e0.alt ? '<span class="alt">(' + esc(e0.alt) + ')</span>' : '') + '</span>';
+        })
+      )
+    });
+    sections.push({
+      on: state.modes[3],
+      title: '뜻을 보고 생활 단어의 빈칸에 한자를 써 봐요',
+      body: '<div class="quiz-grid">' + wordBlanks.map(function (b) {
+        return '<div class="quiz-item wblank"><span class="wb-main"><span class="wb-word">' + wordBlankHtml(b.w, b.bi) + '</span>' +
+          (state.hint ? '<span class="wb-ko">' + esc(b.m) + '</span>' : '') + '</span></div>';
+      }).join('') + '</div>'
+    });
+
+    var ans = [];
+    if (state.modes[2]) ans.push('짝: ' + matchE.map(function (e) { return e.c + '-' + reading(e); }).join(', '));
+    if (state.modes[3]) ans.push('빈칸: ' + wordBlanks.map(function (b) { return Array.from(b.w).map(function (ch, i) { return i === b.bi ? '[' + b.ans + ']' : ch; }).join(''); }).join(' / '));
+    return {
+      kicker: '4단계 · 초등 실력 한자 (' + chip.label + ')',
+      title: '실력 한자 ‘<span class="hj">' + introE.map(function (e) { return e.c; }).join(' ') + '</span>’를 익혀요',
+      preview: '4단계 · ' + chip.label + ' (' + introE.map(function (e) { return e.c; }).join(' ') + ')',
+      sections: sections,
+      answer: ans.join(' · '),
+      debug: {
+        type: 'stage4', intro: introE.map(function (e) { return e.c; }), trace: traceE.map(function (e) { return e.c; }),
+        match: matchE.map(function (e) { return { c: e.c, read: reading(e) }; }),
+        right: rightR,
+        words: wordBlanks.map(function (b) { return { w: b.w, bi: b.bi, ans: b.ans, m: b.m }; })
+      }
+    };
+  }
+
+  /* ---------- 5단계: 오려 쓰는 2×4 한자 단어 카드 ---------- */
+  function buildStage5(rng) {
+    var chip = S5_CHIPS[state.chipIdx];
+    var picked = shuffle(chip.items, rng).slice(0, 8);
+    return {
+      cards: true,
+      preview: '5단계 · ' + chip.label,
+      cardsData: picked.map(function (e) { return { c: e.c, rd: reading(e), alt: e.alt || '', w: e.w, wk: e.wk }; }),
+      answer: '총 8장 · 가위로 잘라 쓰는 카드',
+      debug: { type: 'stage5', chip: chip.label, chars: picked.map(function (e) { return e.c; }) }
+    };
+  }
+
+  function buildSheet() {
+    var h = (Math.imul(state.seed, 2654435761) ^ Math.imul(state.stage, 40503) ^ Math.imul(state.chipIdx + 1, 7919)) >>> 0;
+    var rng = mulberry32(h);
+    if (state.stage === 1) return buildStage1(rng);
+    if (state.stage === 2) return buildStage2(rng);
+    if (state.stage === 3) return buildStage3(rng);
+    if (state.stage === 4) return buildStage4(rng);
+    return buildStage5(rng);
+  }
+
+  /* =========================================================
+     화면 그리기
+     ========================================================= */
+  var els = {
+    stageList: document.getElementById('stageList'),
+    chipLabel: document.getElementById('chipLabel'),
+    chipGrid: document.getElementById('chipGrid'),
+    modeSec: document.getElementById('modeSec'),
+    modeGrid: document.getElementById('modeGrid'),
+    cardNote: document.getElementById('cardNoteSec'),
+    metaRow: document.getElementById('metaRow'),
+    hintRow: document.getElementById('hintRow'),
+    fontSwitch: document.getElementById('fontSwitch'),
+    metaSwitch: document.getElementById('metaSwitch'),
+    hintSwitch: document.getElementById('hintSwitch'),
+    canvas: document.getElementById('canvas'),
+    previewBar: document.getElementById('previewBar'),
+    paperFrame: document.getElementById('paperFrame'),
+    paper: document.getElementById('paper'),
+    sheet: document.getElementById('sheet'),
+    pbRight: document.getElementById('pbRight'),
+    btnRegen: document.getElementById('btnRegen'),
+    btnPrint: document.getElementById('btnPrint'),
+    btnPrintTop: document.getElementById('btnPrintTop'),
+    toast: document.getElementById('toast')
+  };
+
+  function renderSidebar() {
+    els.stageList.innerHTML = STAGES.map(function (s) {
+      var on = state.stage === s.id;
+      return '<button type="button" class="stage-item' + (on ? ' active' : '') + '" data-stage="' + s.id + '" aria-pressed="' + on + '">' +
+        '<span class="stage-left"><span class="stage-num">' + s.id + '</span>' + s.name + '</span>' +
+        '<span class="stage-tag">' + s.tag + '</span></button>';
+    }).join('');
+
+    var chips = chipsForStage(state.stage);
+    els.chipLabel.textContent = STAGE_META[state.stage].chipLabel;
+    els.chipGrid.innerHTML = chips.map(function (c, i) {
+      var on = i === state.chipIdx;
+      return '<button type="button" class="chip' + (on ? ' active' : '') + '" data-chip="' + i + '" aria-pressed="' + on + '">' + c.label + '</button>';
+    }).join('');
+
+    var labels = modeLabels();
+    if (!labels) {
+      els.modeSec.hidden = true;
+      els.cardNote.hidden = false;
+      els.metaRow.hidden = true;
+    } else {
+      els.modeSec.hidden = false;
+      els.cardNote.hidden = true;
+      els.metaRow.hidden = false;
+      els.modeGrid.innerHTML = labels.map(function (lb, i) {
+        var on = state.modes[i];
+        return '<button type="button" class="mode-item' + (on ? ' checked' : '') + '" data-mode="' + i + '" role="checkbox" aria-checked="' + on + '">' +
+          '<span class="chk">✓</span><span>' + lb + '</span></button>';
+      }).join('');
+    }
+
+    Array.prototype.forEach.call(els.fontSwitch.querySelectorAll('button'), function (b) {
+      b.classList.toggle('on', b.dataset.font === state.font);
+      b.setAttribute('aria-pressed', String(b.dataset.font === state.font));
+    });
+    els.metaSwitch.classList.toggle('on', state.meta);
+    els.metaSwitch.setAttribute('aria-checked', String(state.meta));
+    els.hintSwitch.classList.toggle('on', state.hint);
+    els.hintSwitch.setAttribute('aria-checked', String(state.hint));
+  }
+
+  function headHtml(sheet) {
+    var meta = state.meta
+      ? '<div class="p-head-right"><div class="p-meta"><span>날짜<span class="p-line"></span></span><span>이름<span class="p-line"></span></span></div>' +
+        '<div class="p-stars">☆ ☆ ☆ ☆ ☆</div></div>'
+      : '';
+    return '<header class="p-head"><div><div class="p-kicker">' + sheet.kicker + '</div><div class="p-title">' + sheet.title + '</div></div>' + meta + '</header>';
+  }
+  function footHtml(sheet) {
+    return '<footer class="p-foot"><span>우리 아이 한자 프린트 · 자체 제작 학습지</span><span class="ans">' + (sheet.answer || '') + '</span></footer>';
+  }
+
+  function cardHtml(c) {
+    return '<div class="hcard"><span class="cut">✂</span><div class="h-hanja">' + c.c + '</div>' +
+      (state.hint ? '<div class="h-read">' + esc(c.rd) + (c.alt ? '<span class="alt">(' + esc(c.alt) + ')</span>' : '') + '</div>' +
+        '<div class="h-word"><span class="hw-h">' + esc(c.w) + '</span>' + esc(c.wk) + '</div>' : '') + '</div>';
+  }
+
+  function renderPaper() {
+    var sheet = buildSheet();
+    els.paper.dataset.size = state.font;
+    els.paper.dataset.theme = 's' + state.stage;
+    els.sheet.className = 'sheet' + (sheet.cards ? ' cards' : '');
+    els.sheet.style.transform = 'none';
+    els.sheet.style.width = '710px';
+    els.pbRight.textContent = sheet.preview;
+
+    if (sheet.cards) {
+      els.sheet.innerHTML = '<div class="card-sheet">' +
+        '<div class="card-strip"><span>우리 아이 한자 프린트 · ' + sheet.preview.replace('5단계 · ', '') + ' 한자 카드</span><span>✂ 가위로 잘라서 사용해요</span></div>' +
+        '<div class="card-grid">' + sheet.cardsData.map(cardHtml).join('') + '</div></div>';
+    } else {
+      var secs = sheet.sections.filter(function (s) { return s.on; });
+      var body = '';
+      if (!secs.length) {
+        body = '<div class="empty-state">문제 구성을 하나 이상 골라 주세요.<br>왼쪽 ‘3. 문제 구성’에서 원하는 활동을 체크하면 여기에 바로 나타나요.</div>';
+      } else {
+        body = secs.map(function (s, i) {
+          return '<section class="p-sec"><div class="p-sec-title"><span class="p-sec-num">' + (i + 1) + '</span>' + s.title + '</div>' + s.body + '</section>';
+        }).join('');
+      }
+      els.sheet.innerHTML = headHtml(sheet) + body + footHtml(sheet);
+    }
+    autoFit();
+    fitPreview();
+    return sheet;
+  }
+
+  /* 내용이 A4 한 장(710×1036)을 넘으면 글씨가 잘리지 않게 통째로 살짝 줄여서 맞춘다 */
+  function autoFit() {
+    var sheet = els.sheet, H = 1036, W = 710;
+    if (sheet.classList.contains('cards')) { sheet.style.transform = 'none'; sheet.style.width = '710px'; return; }
+    var s = 1, i = 0;
+    for (i = 0; i < 7; i++) {
+      sheet.style.width = (W / s) + 'px';
+      sheet.style.transform = s === 1 ? 'none' : 'scale(' + s + ')';
+      var h = sheet.offsetHeight;
+      if (h * s <= H + 0.5) break;
+      s = Math.max(0.55, s * (H / (h * s)) * 0.995);
+    }
+  }
+
+  function fitPreview() {
+    var cs = getComputedStyle(els.canvas);
+    var availW = Math.min(560, els.canvas.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    var stacked = window.matchMedia('(max-width: 980px)').matches;
+    var availH = stacked ? Infinity : (els.canvas.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - els.previewBar.offsetHeight - 24);
+    var scale = Math.max(0.3, Math.min(1, availW / 794, availH / 1123));
+    els.paperFrame.style.width = Math.round(794 * scale) + 'px';
+    els.paperFrame.style.height = Math.round(1123 * scale) + 'px';
+    els.paper.style.transform = 'scale(' + scale + ')';
+  }
+
+  function renderAll() { renderSidebar(); return renderPaper(); }
+
+  /* =========================================================
+     이벤트
+     ========================================================= */
+  var toastTimer = null;
+  function toast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 1700);
+  }
+
+  els.stageList.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-stage]');
+    if (!b) return;
+    var id = Number(b.dataset.stage);
+    if (id === state.stage) return;
+    state.stage = id;
+    state.chipIdx = 0;
+    save(); renderAll();
+  });
+  els.chipGrid.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-chip]');
+    if (!b) return;
+    state.chipIdx = Number(b.dataset.chip);
+    save(); renderAll();
+  });
+  els.modeGrid.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mode]');
+    if (!b) return;
+    var i = Number(b.dataset.mode);
+    state.modes[i] = !state.modes[i];
+    save(); renderAll();
+  });
+  els.fontSwitch.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-font]');
+    if (!b) return;
+    state.font = b.dataset.font;
+    save(); renderAll();
+  });
+  els.metaSwitch.addEventListener('click', function () {
+    state.meta = !state.meta;
+    save(); renderAll();
+  });
+  els.hintSwitch.addEventListener('click', function () {
+    state.hint = !state.hint;
+    save(); renderAll();
+  });
+  els.btnRegen.addEventListener('click', function () {
+    state.seed = Math.floor(Math.random() * 1000000000) >>> 0;
+    save(); renderAll();
+    toast('새 문제를 뽑았어요!');
+  });
+  els.btnPrint.addEventListener('click', function () { window.print(); });
+  els.btnPrintTop.addEventListener('click', function () { window.print(); });
+
+  window.addEventListener('resize', fitPreview);
+  window.addEventListener('beforeprint', function () { fitPreview(); });
+  window.addEventListener('afterprint', function () { fitPreview(); });
+
+  /* ---------- 시작 ---------- */
+  var saved = load();
+  if (saved) state = saved;
+  renderAll();
+  fitPreview();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { renderAll(); fitPreview(); });
+  }
+  window.addEventListener('load', function () { renderAll(); fitPreview(); });
+
+  /* 검증·디버깅용 핸들 (화면에는 쓰이지 않음) */
+  window.__hanjaPrint = {
+    state: state,
+    setState: function (patch) {
+      Object.keys(patch).forEach(function (k) { state[k] = patch[k]; });
+      save();
+      return renderAll();
+    },
+    renderAll: renderAll,
+    buildSheet: buildSheet,
+    chipsForStage: chipsForStage,
+    reading: reading,
+    STAGES: STAGES,
+    S1_BUNDLES: S1_BUNDLES, S2_BUNDLES: S2_BUNDLES, S4_BUNDLES: S4_BUNDLES,
+    S1_ALL: S1_ALL, S2_ALL: S2_ALL, S4_ALL: S4_ALL, ALL120: ALL120,
+    S1_CHIPS: S1_CHIPS, S2_CHIPS: S2_CHIPS, S3_CHIPS: S3_CHIPS, S4_CHIPS: S4_CHIPS, S5_CHIPS: S5_CHIPS,
+    W3: W3, W4: W4, RADICALS: RADICALS, RQ: RQ, READ: READ
+  };
+})();
+</script>
+</body>
+</html>
