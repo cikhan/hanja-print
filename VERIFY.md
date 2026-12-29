@@ -65,3 +65,13 @@
 - `README.md`·`VERIFY.md`·`previews/` PNG·PDF 모두 HTTP 200.
 - 기존 시리즈 `cikhan/hangul-print`, `cikhan/english-print`, `cikhan/japanese-print`, `cikhan/korea-history`는 수정하지 않음.
 - 배포 과정: `gh repo create` → 403(1회 확인 후 중단) → 창일님이 GitHub 웹에서 빈 공개 저장소 `cikhan/hanja-print` 생성 → `main` 푸시(`bc2e2b4`) → Pages API 403(1회 시도 후 중단) → 창일님이 `main / (root)`로 Pages를 켬 → 약 40초 뒤 `built`·HTTP 200 확인 → 본 7번 항목 작성·커밋·푸시.
+
+## 8. 하단 상호 링크 통일 (2026-12-29)
+- 화면 맨 아래(100vh 앱 레이아웃의 하단 고정 바)에 공통 `site-footer` 추가: `함께 보면 좋아요` + 이 사이트를 뺀 나머지 4개 프린트 사이트 칩 링크(새 창 · `rel="noopener"`), 자기 자신 링크 0개. 데스크톱에서는 스크롤 없이, 휴대폰에서는 문서 맨 아래에서 보임.
+- 이전 `.canvas-hint`의 부분 링크 줄(`함께 쓰면 좋아요 · …`)은 제거(하단 바와 중복 방지, 인쇄 팁 문장은 유지).
+- 인쇄 숨김: `@media print { .site-footer { display: none !important; } }` + 기존 인쇄 숨김 선택자에 `.site-footer` 추가.
+- 라이브 검증(Playwright, https://cikhan.github.io/hanja-print):
+  - 1280×800 · 390×844 모두 하단 링크 4개 href 정확 일치 · 자기 링크 0 · 가로 넘침 0 · 콘솔 에러 0
+  - 데스크톱 1280px에서 하단 바가 뷰포트 맨 아래(rect bottom = 800 = 뷰포트 높이)에 고정되어 보임
+  - 인쇄 미디어에서 `.site-footer` display `none`; `.paper` 710×1036px·자동 축소 없음·A4 PDF 1쪽(변경 전과 동일, 594.96×841.92pt)
+- 커밋 `a50ef055aed1ccd08529ae76d832e8f787f6b37f` · 라이브 HTML SHA-256 `0d2b8e2ed33d6d2f271c2d60b3e33d6927c670c2d9f07d6d1330fbebc4f3d2b4` = 로컬 `drafts/hanja-print/index.html`과 동일 · HTTP 200
